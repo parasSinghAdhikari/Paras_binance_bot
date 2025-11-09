@@ -1,0 +1,55 @@
+# ---> Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.so
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+bot.log
+
+# Local environment variables
+.env
+.env.*
+*.secret
+*.key
+
+# Cache
+*.cache
+*.pytest_cache
+*.coverage
+htmlcov/
+covhtml/
+
+# Byte-compiled / compiled files
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Binance Credentials (VERY IMPORTANT)
+config.json
+keys.json
+
+# TWAP/Grid temporary files
+*.tmp
+*.bak
