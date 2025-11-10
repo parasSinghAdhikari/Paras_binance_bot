@@ -28,8 +28,11 @@ class OrderMonitor:
         self.monitor_thread = None
         
         logger.info("OrderMonitor initialized", check_interval=check_interval)
+
+         #  Load active Binance orders on startup
+        self.load_existing_active_orders()
     
-    def add_order_to_monitor(self, symbol, order_id, side, quantity, price=None):
+    def add_order_to_monitor(self, symbol, order_id, side, quantity,type,price=None,):
         """
         Start monitoring an order
         """
@@ -41,6 +44,7 @@ class OrderMonitor:
             'quantity': quantity,
             'price': price,
             'placed_time': datetime.now(),
+            'order_type':type,
             'status': 'PENDING',  # Not yet filled
         }
         logger.info(
@@ -194,4 +198,44 @@ class OrderMonitor:
     def get_monitored_orders(self):
         """Get all orders being monitored"""
         return self.active_orders.copy()
+    
+    def load_existing_active_orders(self):
+        """
+        Load NEW or PARTIALLY_FILLED orders from Binance Futures.
+        Must call get_open_orders(symbol=...) for every symbol.
+        """
+        try:
+            logger.info("Loading existing active orders")
+
+            #  Get all futures symbols
+            exchange_info = self.client.exchange_info()
+            symbols = [s["symbol"] for s in exchange_info["symbols"]]
+            print(symbols)
+            for symbol in symbols:
+                try:
+                    open_orders = self.client.get_open_orders(symbol=symbol)
+                    for order in open_orders:
+                        status = order.get("status")
+
+                        if status in ["NEW", "PARTIALLY_FILLED"]:
+                            key = f"{order['symbol']}_{order['orderId']}"
+
+                            self.active_orders[key] = {
+                            "symbol": order["symbol"],
+                            "order_id": order["orderId"],
+                            "side": order["side"],
+                            "quantity": float(order["origQty"]),
+                            "price": float(order.get("price", 0)),
+                            "placed_time": datetime.now(),
+                            "status": status,
+                            "order_type": order.get("type"),
+                            }
+
+                except Exception as inner_error:
+                    # Ignore symbols that don't have open orders
+                    continue
+            logger.info("Loaded active orders count", count=len(self.active_orders))
+
+        except Exception as e:
+            logger.error("Failed to load existing active orders", error=str(e), exc_info=True)
     

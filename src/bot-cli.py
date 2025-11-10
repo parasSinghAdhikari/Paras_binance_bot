@@ -74,7 +74,7 @@ class TradingBot:
         try:
             executor = TWAPExecutor(self.client,self.monitor)
             orders = executor.execute_twap(symbol, side, total_qty, duration_min, interval_sec)
-            print(f"\n TWAP submitted: {len(orders)} orders\n")
+            print(f"\n TWAP submitted: {orders} orders\n")
         except Exception as e:
             print(f"\n Error: {str(e)}\n")
 
@@ -148,10 +148,10 @@ class TradingBot:
         print("  Example: twap BTCUSDT BUY 0.01 1\n")
         print("grid <symbol> <lower> <upper> <grids> <qty>")
         print("  Example: grid BTCUSDT 43000 46000 10 0.001\n")
-        print("orders [type]      - View monitored orders")
-        print("orderstatus        - View monitored orders") 
-        print("help               - Show this")
-        print("exit               - Exit\n")
+        print("orders [type]                        - View monitored orders")
+        print("orderstatus symbol orderid        - View monitored orders") 
+        print("help                            - Show this")
+        print("exit                            - Exit\n")
         print(f"{'='*70}\n")
 
     def run(self):
@@ -200,9 +200,10 @@ class TradingBot:
                         self.setup_grid(parts[1], float(parts[2]), float(parts[3]), int(parts[4]), float(parts[5]))
                     else:
                         print("Usage: grid <symbol> <lower> <upper> <grids> <qty>")
-                # ... (other history/orders/analyze/help/exit logic)
+                elif command=="orders":
+                    self.view_orders(parts[1])
                 elif command=="orderstatus":
-                    self.get_order_status()
+                    print(self.get_order_status(parts[1],int(parts[2])))
                 elif command=="help":
                     self.show_help()
                 elif command == 'exit' or command == 'quit':

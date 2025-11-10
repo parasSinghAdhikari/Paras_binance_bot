@@ -41,7 +41,7 @@ class OCOOrderExecutor:
             
             logger.info("Take profit order placed",order_id=tp_order.get('orderId'))
             
-            self.order_monitor.add_order_to_monitor(symbol,tp_order.get('orderId'), side, quantity)
+            self.order_monitor.add_order_to_monitor(symbol,tp_order.get('orderId'), side, quantity,tp_order.get("type"))
         
 
             # Place stop loss order
@@ -52,7 +52,7 @@ class OCOOrderExecutor:
                                             stopPrice=stop_loss_price)
             logger.info("Stop loss order placed",order_id=sl_order.get('orderId'))
             
-            self.order_monitor.add_order_to_monitor(symbol,sl_order.get('orderId'), side, quantity)
+            self.order_monitor.add_order_to_monitor(symbol,sl_order.get('orderId'), side, quantity,sl_order.get(type))
 
 
             # Start monitoring thread to cancel unfilled order

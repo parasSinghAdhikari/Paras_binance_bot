@@ -35,7 +35,7 @@ class StopLimitOrderExecutor:
             logger.info("Stop-limit order placed",order_id=response.get('orderId'),
                                                 status=response.get('status'))
             
-            self.order_monitor.add_order_to_monitor(symbol,response.get('orderId'), side, quantity)
+            self.order_monitor.add_order_to_monitor(symbol,response.get('orderId'), side, quantity,response.get("type"))
             
 
             return response

@@ -75,7 +75,8 @@ class TWAPExecutor:
                             symbol,
                             order.get('orderId'),
                             side,
-                            quantity_per_slice
+                            quantity_per_slice,
+                            order.get('type')
                         )
                     else:
                         raise NotImplementedError("TWAP LIMIT not implemented yet")

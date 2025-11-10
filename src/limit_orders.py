@@ -50,7 +50,7 @@ class LimitOrderExecutor:
                                                     status=response.get('status'),
                                                     timestamp=response.get('updateTime'))
             
-            self.order_monitor.add_order_to_monitor(symbol,response.get('orderId'), side, quantity)
+            self.order_monitor.add_order_to_monitor(symbol,response.get('orderId'), side, quantity,response.get('type'))
            
             return response
         except Exception as e:

@@ -54,7 +54,7 @@ class GridTradingExecutor:
                                                 side=side,
                                                 price=grid_price,
                                                 order_id=order.get('orderId'))
-                    self.order_monitor.add_order_to_monitor(symbol,order.get('orderId'), side, quantity_per_grid)
+                    self.order_monitor.add_order_to_monitor(symbol,order.get('orderId'), side, quantity_per_grid,order.get('type'))
                    
                 except Exception as e:
                     logger.error("Grid order failed",grid_level=i+1,price=grid_price,error=str(e))
